@@ -9,6 +9,8 @@
   export let data;
   export let form: { success: boolean; message: string };
 
+  let quantite = 1;
+
   let proms: number | null = null;
   const listProms = Object.keys(data.proms)
     .map((e) => parseInt(e))
@@ -34,10 +36,11 @@
   let rhopse_ancien: string | null = null;
 
   const reset = () => {
-    pg = null;
+  pg = null;
     proms = null;
     fams = null;
     product = null;
+    quantite = 1;
     (categorie = null), (isLoading = false);
   };
   const buttonClass = "bg-white h-14 text-black w-80 rounded-md";
@@ -130,7 +133,8 @@
   <form
     use:oneshotform
     use:enhance={({ formData }) => {
-      formData.set("produits", JSON.stringify([[product?.id_produit, 1]]));
+      const q = Math.max(1, Math.floor(Number(quantite)) || 1);
+      formData.set("produits", JSON.stringify([[product?.id_produit, q]]));
       return async ({ update }) => {
         reset();
         await update();
@@ -199,6 +203,17 @@
             </select>
             <input type="hidden" name="id_pg" value={`${pg.id_pg}`} />
           {/if}
+          <label class="flex items-center gap-3 text-3xl">
+            <span>Quantité</span>
+            <input
+              type="number"
+              min="1"
+              step="1"
+              bind:value={quantite}
+              on:blur={() => (quantite = Math.max(1, Math.floor(Number(quantite)) || 1))}
+              class="{coloredClass} w-28 text-center"
+            />
+          </label>
           <button type="submit" class="btn variant-filled-secondary text-3xl text-white">RHOPSER</button>
         </div>
       </div>

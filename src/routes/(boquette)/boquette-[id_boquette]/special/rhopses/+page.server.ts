@@ -70,6 +70,16 @@ export const actions = {
     const data = parse.data;
 
     if (
+      data.produits.some(
+        ([, q]) => !Number.isInteger(q) || q < 1 || q > 100,
+      )
+    )
+      return fail(400, {
+        success: false,
+        message: "Quantité invalide (entier entre 1 et 100)",
+      });
+    
+    if (
       data.id_fams != null &&
       !(await Taferie.isTaferie(rhopseur.pg.id_pg)) &&
       (await Taferie.famsZocque())

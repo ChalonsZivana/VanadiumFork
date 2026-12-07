@@ -63,7 +63,7 @@ export const handle = handleSession(
     if (sessionData.user == undefined) throw redirect(303, "/login");
 
     // le pg doit appartenir à la 223 ou plus pour accéder à une boquette
-    if (sessionData.user.pg.proms < 223) throw error(401);
+    if (sessionData.user.pg.proms < 224) throw error(401);
 
     
 

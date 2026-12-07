@@ -29,9 +29,9 @@ export const load = async ({ params, locals }) => {
     }),
     boquette,
     proms: {
-      223: await Database.getNumsInProms(223), //Numéros à changer pour pouvoir rhopser les prom's au Tabagn's
-      224: await Database.getNumsInProms(224),
+      224: await Database.getNumsInProms(224), //Numéros à changer pour pouvoir rhopser les prom's au Tabagn's
       225: await Database.getNumsInProms(225),
+      226: await Database.getNumsInProms(226),
     },
   };
 };

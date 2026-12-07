@@ -54,7 +54,7 @@
 </script>
 
 <a
-  href={data.USER?.pg.proms == 223 ? `/boquette-${data.boquette.id_boquette}` : "/"}
+  href={data.USER?.pg.proms == 224 ? `/boquette-${data.boquette.id_boquette}` : "/"}
   class="absolute top-3 left-3 w-8"
 >
   <Icon icon="mdi:house" class="w-8 h-8" />
